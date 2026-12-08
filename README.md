@@ -5,7 +5,7 @@ XLSForm Online is a Django-based web application that uses pyxform to convert a 
 
 ## Install requirements
 * Python 3
-* Java 8
+* Java 17
 
 ```
 pip install --requirement requirements.txt
