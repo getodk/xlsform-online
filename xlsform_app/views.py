@@ -2,6 +2,7 @@
 from django.http import HttpResponse
 from django.http import JsonResponse
 from django.http import HttpResponseBadRequest
+from django.utils.http import content_disposition_header
 from django.views.decorators.clickjacking import xframe_options_exempt
 from django.views.decorators.csrf import csrf_exempt
 from django.shortcuts import render
@@ -165,7 +166,9 @@ def serve_file(request, path):
         data = fo.read()
         fo.close()
         response = HttpResponse(content_type='application/xml')
-        response['Content-Disposition'] = 'attachment; filename=' + os.path.basename(os.path.normpath(path))
+        response['Content-Disposition'] = content_disposition_header(
+            as_attachment=True, filename=os.path.basename(os.path.normpath(path))
+        )
         response.write(data)
 
         append_cors_headers(request, response)
